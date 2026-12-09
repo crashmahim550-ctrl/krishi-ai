@@ -13,7 +13,7 @@ h1{font-size:28px;margin:0}header p{margin:7px 0 0;color:#e4f4e7}
 main{max-width:820px;margin:auto;padding:18px}.card{background:white;border:1px solid #e0e9e0;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #12351a0b}
 h2{font-size:20px;margin:0 0 12px}label{display:block;font-weight:700;margin:13px 0 6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:11px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:95px;resize:vertical}button{border:0;border-radius:12px;background:var(--g);color:white;font:inherit;font-weight:700;padding:13px 16px;width:100%;margin-top:14px}
+textarea{min-height:95px;resize:vertical}.photo-box{border:2px dashed #9bb9a0;border-radius:12px;padding:14px;background:#f8fcf8}.photo-box input{border:0;padding:8px 0}.preview{display:none;max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:12px}button{border:0;border-radius:12px;background:var(--g);color:white;font:inherit;font-weight:700;padding:13px 16px;width:100%;margin-top:14px}
 .hint{font-size:14px;color:var(--muted);line-height:1.6}.notice{font-size:14px;line-height:1.7;background:#fff8e5;border:1px solid #efdda5;color:#644e18;padding:13px;border-radius:12px}
 #answer{display:none;white-space:pre-wrap;line-height:1.8;background:#f0f8f0;border-left:4px solid var(--g2);border-radius:10px;padding:15px;margin-top:15px}
 #status{font-size:14px;color:var(--muted);margin-top:10px}footer{text-align:center;padding:8px 15px 28px;color:var(--muted);font-size:13px}
@@ -27,18 +27,18 @@ textarea{min-height:95px;resize:vertical}button{border:0;border-radius:12px;back
 <label for="crop">ফসল</label><select id="crop"><option value="">ফসল নির্বাচন করুন</option><option>ভুট্টা</option><option>ধান</option><option>তরমুজ</option><option>বেগুন</option><option>লাউ</option><option>টমেটো</option><option>আলু</option><option>মরিচ</option><option>পেঁয়াজ</option><option>অন্যান্য</option></select>
 <label for="stage">ফসলের বয়স / পর্যায়</label><input id="stage" placeholder="যেমন: ২৫ দিন, ফুল এসেছে, ফল ধরেছে">
 <label for="location">জেলা / উপজেলা (ঐচ্ছিক)</label><input id="location" placeholder="যেমন: ঈশ্বরদী, পাবনা">
-<label for="symptoms">লক্ষণ ও সমস্যা</label><textarea id="symptoms" placeholder="পাতার কোন অংশ হলুদ/পোড়া, দাগের রং-আকার, গাছের কত অংশ আক্রান্ত, কখন থেকে হচ্ছে..."></textarea>
+<label for="photo">সমস্যার ছবি আপলোড করুন (ঐচ্ছিক)</label><div class="photo-box"><input id="photo" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"><p class="hint">মোবাইলের ক্যামেরা দিয়ে ছবি তুলুন অথবা গ্যালারি থেকে ছবি বেছে নিন। ছবি শুধু আপনার ফোনে দেখানো হবে; কোনো সার্ভারে পাঠানো হবে না।</p><img id="photoPreview" class="preview" alt="আপলোড করা ছবির প্রিভিউ"></div><label for="symptoms">লক্ষণ ও সমস্যা</label><textarea id="symptoms" placeholder="পাতার কোন অংশ হলুদ/পোড়া, দাগের রং-আকার, গাছের কত অংশ আক্রান্ত, কখন থেকে হচ্ছে..."></textarea>
 <button id="send" type="button" onclick="showGuide()">প্রাথমিক সহায়তা দেখুন</button><div id="status" aria-live="polite"></div><div id="answer" aria-live="polite"></div>
 </section>
 <div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি চূড়ান্ত রোগ নির্ণয় নয় এবং কোনো কীটনাশক/সারের মাত্রা বলে না। একই লক্ষণ রোগ, পোকা, পুষ্টির ঘাটতি, পানি-তাপের চাপ বা রাসায়নিক ক্ষতিতে হতে পারে। নিশ্চিত হতে আক্রান্ত গাছের নমুনা/ছবি নিয়ে স্থানীয় উপসহকারী কৃষি কর্মকর্তা বা উপজেলা কৃষি অফিসে যোগাযোগ করুন। কীটনাশক ব্যবহারের আগে অনুমোদিত পণ্যের লেবেল ও কৃষি কর্মকর্তার পরামর্শ অনুসরণ করুন।</div>
 <div class="card"><h2>📌 ভালোভাবে সমস্যা বোঝাতে যা লিখবেন</h2><ul class="hint"><li>ফসলের নাম ও বয়স/পর্যায়</li><li>সমস্যা প্রথম কবে দেখা দিয়েছে</li><li>পুরো জমিতে নাকি কিছু গাছে হচ্ছে</li><li>পাতা, কাণ্ড, শিকড় বা ফলে কী পরিবর্তন দেখা যাচ্ছে</li><li>সাম্প্রতিক বৃষ্টি, সেচ, সার বা কীটনাশক প্রয়োগের তথ্য</li></ul></div>
 </main><footer>কৃষি AI · বিনামূল্যের প্রাথমিক তথ্য সংস্করণ · আপনার তথ্য এই পেজ থেকে কোনো AI সার্ভারে পাঠানো হয় না</footer>
 <script>
-function showGuide(){
+function previewPhoto(event){\n const file=event.target.files && event.target.files[0];\n const img=document.getElementById('photoPreview');\n if(!file){img.style.display='none';img.removeAttribute('src');return;}\n if(!file.type.startsWith('image/')){event.target.value='';img.style.display='none';document.getElementById('status').textContent='শুধু ছবির ফাইল নির্বাচন করুন।';return;}\n img.src=URL.createObjectURL(file);img.style.display='block';document.getElementById('status').textContent='ছবি নির্বাচন হয়েছে। এটি এখনো AI দিয়ে বিশ্লেষণ করা হচ্ছে না।';\n}\nfunction showGuide(){
  const crop=document.getElementById('crop').value;
  const stage=document.getElementById('stage').value.trim();
  const place=document.getElementById('location').value.trim();
- const symptoms=document.getElementById('symptoms').value.trim();
+ const symptoms=document.getElementById('symptoms').value.trim();\n const photo=document.getElementById('photo').files[0];
  const status=document.getElementById('status');
  const answer=document.getElementById('answer');
  if(!crop||!symptoms){status.textContent='ফসল নির্বাচন করুন এবং লক্ষণ লিখুন।';return;}
