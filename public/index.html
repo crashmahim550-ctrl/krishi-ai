@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><title>কৃষি AI | স্মার্ট কৃষি সহায়তা</title>
+<style>
+:root{--g:#166534;--g2:#15803d;--bg:#f4f8f3;--ink:#173324;--muted:#627568}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#14532d,#22a052);color:#fff;padding:25px 17px}
+.wrap{max-width:820px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:30px;background:#ffffff20;padding:12px;border-radius:15px}
+h1{font-size:28px;margin:0}header p{margin:7px 0 0;color:#e4f4e7}
+main{max-width:820px;margin:auto;padding:18px}.card{background:white;border:1px solid #e0e9e0;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #12351a0b}
+h2{font-size:20px;margin:0 0 12px}label{display:block;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:11px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}button{border:0;border-radius:12px;background:var(--g);color:white;font:inherit;font-weight:700;padding:13px 16px;width:100%;margin-top:14px}
+button:disabled{opacity:.6}.hint{font-size:14px;color:var(--muted);line-height:1.6}.notice{font-size:13px;line-height:1.65;background:#fff8e5;border:1px solid #efdda5;color:#644e18;padding:13px;border-radius:12px}
+#answer{display:none;white-space:pre-wrap;line-height:1.75;background:#f0f8f0;border-left:4px solid var(--g2);border-radius:10px;padding:15px;margin-top:15px}
+#status{font-size:14px;color:var(--muted);margin-top:10px}footer{text-align:center;padding:8px 15px 28px;color:var(--muted);font-size:13px}
+</style></head>
+<body>
+<header><div class="wrap brand"><div class="logo">🌱</div><div><h1>কৃষি AI</h1><p>বাংলাদেশের কৃষকের জন্য তথ্যভিত্তিক ডিজিটাল সহায়তা</p></div></div></header>
+<main>
+<section class="card">
+<h2>🌾 ফসলের সমস্যা জানান</h2>
+<p class="hint">যতটা সম্ভব বিস্তারিত লিখুন। পরিষ্কার ছবি দিলে AI লক্ষণ বিশ্লেষণে সাহায্য করতে পারে।</p>
+<label for="crop">ফসল</label><select id="crop"><option value="">ফসল নির্বাচন করুন</option><option>ভুট্টা</option><option>ধান</option><option>তরমুজ</option><option>বেগুন</option><option>লাউ</option><option>টমেটো</option><option>আলু</option><option>মরিচ</option><option>পেঁয়াজ</option><option>অন্যান্য</option></select>
+<label for="stage">ফসলের বয়স / পর্যায়</label><input id="stage" placeholder="যেমন: ২৫ দিন, ফুল এসেছে, ফল ধরেছে">
+<label for="location">জেলা / উপজেলা (ঐচ্ছিক)</label><input id="location" placeholder="যেমন: ঈশ্বরদী, পাবনা">
+<label for="symptoms">লক্ষণ ও সমস্যা</label><textarea id="symptoms" placeholder="পাতার কোন অংশ হলুদ/পোড়া, দাগের রং-আকার, গাছের কত অংশ আক্রান্ত, কখন থেকে হচ্ছে..."></textarea>
+<label for="photo">গাছের ছবি (ঐচ্ছিক)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="hint">ছবি: JPG, PNG বা WebP; সর্বোচ্চ ৮ MB। পুরো গাছ ও আক্রান্ত অংশের কাছের ছবি সহায়ক।</p>
+<button id="send" onclick="askAI()">AI পরামর্শ নিন</button><div id="status"></div><div id="answer"></div>
+</section>
+<div class="notice"><b>নিরাপত্তা ও নির্ভুলতা:</b> AI-এর উত্তর সম্ভাব্য কারণ ও প্রাথমিক সহায়তা—চূড়ান্ত রোগ নির্ণয় নয়। একই লক্ষণ পুষ্টির ঘাটতি, পানি/তাপের চাপ, রাসায়নিক ক্ষতি বা একাধিক রোগে হতে পারে। নিশ্চিত না হলে AI তা জানাবে এবং অতিরিক্ত তথ্য চাইবে। লেবেল/নিবন্ধন যাচাই ছাড়া কীটনাশকের নাম, মাত্রা বা মিশ্রণ ব্যবহার করবেন না। গুরুতর বা দ্রুত ছড়ানো সমস্যায় স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার মাঠপর্যায়ের পরামর্শ নিন।</div>
+</main><footer>কৃষি AI · তথ্য সহায়ক, চূড়ান্ত রোগনির্ণয়কারী নয়</footer>
+<script>
+async function askAI(){
+ const crop=document.getElementById('crop').value, stage=document.getElementById('stage').value.trim(),
+ location=document.getElementById('location').value.trim(), symptoms=document.getElementById('symptoms').value.trim(),
+ photo=document.getElementById('photo').files[0], btn=document.getElementById('send'),
+ status=document.getElementById('status'), answer=document.getElementById('answer');
+ if(!crop||!symptoms){status.textContent='ফসল নির্বাচন করুন এবং লক্ষণ লিখুন।';return;}
+ if(photo && photo.size>8*1024*1024){status.textContent='ছবির আকার ৮ MB-এর বেশি। ছোট ছবি দিন।';return;}
+ btn.disabled=true;status.textContent='AI বিশ্লেষণ করছে…';answer.style.display='none';
+ try{
+  const fd=new FormData();fd.append('crop',crop);fd.append('stage',stage);fd.append('location',location);fd.append('symptoms',symptoms);if(photo)fd.append('photo',photo);
+  const res=await fetch('/api/diagnose',{method:'POST',body:fd});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'সার্ভারে সমস্যা হয়েছে।');
+  answer.textContent=data.answer;answer.style.display='block';status.textContent='বিশ্লেষণ সম্পন্ন। প্রয়োজন হলে স্থানীয় কৃষি কর্মকর্তার সঙ্গে মিলিয়ে নিন।';
+ }catch(e){status.textContent='সংযোগ হয়নি: '+e.message+' (সার্ভার চালু আছে কি না দেখুন)';}
+ finally{btn.disabled=false;}
+}
+</script></body></html>
