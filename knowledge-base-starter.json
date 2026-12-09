@@ -1,0 +1,34 @@
+{
+  "title": "বাংলাদেশ কৃষি রোগ-পোকা জ্ঞানভান্ডার: কাঠামো",
+  "status": "starter_only_not_a_complete_verified_database",
+  "note": "প্রতিটি রোগের তথ্য সরকারি/বিশ্বস্ত গবেষণা উৎস থেকে সংগ্রহ করে কৃষিবিদ দ্বারা যাচাই না করা পর্যন্ত ব্যবহারযোগ্য পরামর্শ হিসেবে প্রকাশ করবেন না।",
+  "record_fields": [
+    "crop_bn",
+    "crop_scientific_name",
+    "problem_type",
+    "problem_name_bn",
+    "problem_name_en",
+    "causal_agent",
+    "symptoms",
+    "lookalikes",
+    "favorable_conditions",
+    "field_checks",
+    "nonchemical_ipm",
+    "chemical_options_only_if_registered_and_label_verified",
+    "sources",
+    "reviewed_by",
+    "review_date",
+    "version"
+  ],
+  "initial_crop_scope": [
+    "ধান",
+    "ভুট্টা",
+    "তরমুজ",
+    "বেগুন",
+    "লাউ",
+    "টমেটো",
+    "আলু",
+    "মরিচ",
+    "পেঁয়াজ"
+  ]
+}
